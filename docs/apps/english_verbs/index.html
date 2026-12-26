@@ -1,42 +1,194 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" type="image/x-icon" href="https://lh3.googleusercontent.com/TM3WshEFtjNz32jOGiB8s1oEy2lP7-A29RR88TcEF1vnkNQWrSWplBKkzao29qzUlXg=h32-rw">
-    <title>Chia động từ trong tiếng Anh</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FF5A36" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>Động từ tiếng Anh — V1 · V2 · V3 &amp; 12 Thì</title>
+    <style>
+      :root {
+        --coral: #FF5A36;
+        --coral-deep: #E43D1B;
+        --cream: #FFF8F6;
+        --card: #FFFFFF;
+        --ink: #18181B;
+        --muted: #53433F;
+        --border: #F1DFD9;
+      }
 
-    <style media="screen">
-      body { 
-          background: url('https://lh3.googleusercontent.com/0EKB_HQWDz7ZobwmjzwD9WFkol1mF2nGkM6kpK6O98ruLjnljZfeJVEfO8QEiYr5MVne=h1024-rw'); 
-          background-color: #000;
-          background-repeat: no-repeat;
-          background-size: cover;
-          color: rgba(0,0,0,0.87); 
-          font-family: Roboto, Helvetica, Arial, sans-serif; 
-          margin: 0; 
-          padding: 0; 
-        }
-      #message { background: white; max-width: 360px; margin: 100px auto 16px; padding: 32px 24px; border-radius: 3px; }
-      #message h2 { color: #ffa100; font-weight: bold; font-size: 16px; margin: 0 0 8px; }
-      #message h1 { font-size: 22px; font-weight: 300; color: rgba(0,0,0,0.6); margin: 0 0 16px;}
-      #message p { line-height: 140%; margin: 16px 0 24px; font-size: 14px; }
-      #message { box-shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
-      #load { color: rgba(0,0,0,0.4); text-align: center; font-size: 13px; }
-      @media (max-width: 600px) {
-        body, #message { margin-top: 0; background: white; box-shadow: none; }
-        body { border-top: 16px solid #ffa100; }
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 18% 12%, rgba(255, 116, 77, 0.16), transparent 46%),
+          radial-gradient(circle at 86% 84%, rgba(228, 61, 27, 0.12), transparent 48%),
+          var(--cream);
+      }
+
+      .card {
+        width: 100%;
+        max-width: 480px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 24px 48px -20px rgba(138, 26, 5, 0.18), 0 4px 12px rgba(24, 24, 27, 0.04);
+      }
+
+      .banner {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: linear-gradient(135deg, #FF744D, #E43D1B);
+      }
+
+      .body {
+        padding: 28px 26px 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand img {
+        width: 60px;
+        height: 60px;
+        border-radius: 14px;
+        flex-shrink: 0;
+        box-shadow: 0 8px 18px -6px rgba(228, 61, 27, 0.4);
+      }
+
+      .brand-meta {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--coral-deep);
+        margin: 0 0 2px;
+      }
+
+      h1 {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0;
+        color: var(--ink);
+      }
+
+      .desc {
+        margin: 16px 0 18px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 22px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .chips li {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--coral-deep);
+        background: #FFF1EC;
+        border: 1px solid #FFD9CC;
+        padding: 6px 11px;
+        border-radius: 999px;
+      }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 14px 18px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 700;
+        color: #FFF9F5;
+        background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+        box-shadow: 0 10px 22px -10px rgba(228, 61, 27, 0.65);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 26px -10px rgba(228, 61, 27, 0.72);
+      }
+
+      .footer {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        font-size: 12.5px;
+      }
+
+      .footer a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        color: var(--coral-deep);
+        text-decoration: underline;
       }
     </style>
   </head>
   <body>
-    <div id="message">
-      <h2>VN Tech Lab</h2>
-      <h1>Chia động từ trong tiếng Anh</h1>
-      <p>🙋 Hướng dẫn bạn cách chia hơn 1000 động từ ở các thì trong tiếng Anh</p>
-      <a href='https://play.google.com/store/apps/details?id=com.nwanvu.englishverbs'>
-          <img style="width: 100%" alt='Get it on Google Play' src='https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png'/>
+    <main class="card">
+      <img class="banner" src="./feature-graphic.png" alt="Động từ tiếng Anh — Triple Deck V³" />
+      <div class="body">
+        <div class="brand">
+          <img src="./icon.png" alt="Biểu tượng Động từ tiếng Anh" />
+          <div>
+            <p class="brand-meta">VN Tech Lab</p>
+            <h1>Động từ tiếng Anh</h1>
+          </div>
+        </div>
+
+        <p class="desc">
+          Tra cứu nhanh cách chia hơn 1.000 động từ tiếng Anh ở đầy đủ các thì, tra ngược bảng bất quy tắc V1–V2–V3, luyện tập mỗi ngày với Daily Quiz và nghe phát âm chuẩn US/UK/AU.
+        </p>
+
+        <ul class="chips">
+          <li>1.000+ động từ</li>
+          <li>Bất quy tắc V1–V2–V3</li>
+          <li>Daily Quiz &amp; Streak</li>
+          <li>Phát âm US · UK · AU</li>
+        </ul>
+
+        <a class="cta" href="https://play.google.com/store/apps/details?id=com.nwanvu.englishverbs">
+          Tải miễn phí trên Google Play →
         </a>
-    </div>
+
+        <div class="footer">
+          <a href="./privacy_policy.html">Chính sách bảo mật</a>
+          <a href="./terms.html">Điều khoản sử dụng</a>
+        </div>
+      </div>
+    </main>
   </body>
 </html>
