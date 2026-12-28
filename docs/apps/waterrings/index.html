@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2474D8" />
+    <meta
+      name="description"
+      content="Gravity Water Rings — Nostalgic pocket water-ring toy reimagined in glossy 3D water physics, 360° tilt gravity, ASMR audio, 4 dreamy tank themes, and Global Leaderboards."
+    />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>Gravity Water Rings — Cozy 3D Aqua Physics Game</title>
+    <style>
+      :root {
+        --aqua: #24B8F0;
+        --aqua-deep: #1E58C8;
+        --iris: #6E54D8;
+        --bg-top: #EAF6FF;
+        --bg-bottom: #F5F2FF;
+        --card: #FFFFFF;
+        --ink: #161A38;
+        --muted: #4C567A;
+        --border: #D9E8F8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 16% 12%, rgba(36, 184, 240, 0.22), transparent 46%),
+          radial-gradient(circle at 86% 84%, rgba(110, 84, 216, 0.18), transparent 48%),
+          linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+      }
+
+      .card {
+        width: 100%;
+        max-width: 520px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 24px 52px -20px rgba(24, 52, 128, 0.24), 0 4px 14px rgba(22, 26, 56, 0.05);
+      }
+
+      .banner {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: linear-gradient(135deg, #2874CE, #684DC8);
+      }
+
+      .body {
+        padding: 26px 26px 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand img {
+        width: 64px;
+        height: 64px;
+        border-radius: 15px;
+        flex-shrink: 0;
+        box-shadow: 0 10px 22px -8px rgba(30, 88, 200, 0.48);
+      }
+
+      .brand-meta {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--aqua-deep);
+        margin: 0 0 3px;
+      }
+
+      h1 {
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin: 0;
+        color: var(--ink);
+      }
+
+      .desc {
+        margin: 16px 0 18px;
+        font-size: 14.5px;
+        line-height: 1.62;
+        color: var(--muted);
+      }
+
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 22px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .chips li {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--aqua-deep);
+        background: #EDF7FF;
+        border: 1px solid #CCE7FF;
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .cta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, var(--aqua), var(--aqua-deep));
+        box-shadow: 0 10px 22px -10px rgba(30, 88, 200, 0.65);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .cta:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 26px -10px rgba(30, 88, 200, 0.72);
+      }
+
+      .cta-secondary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--aqua-deep);
+        background: #F1F7FF;
+        border: 1px solid #CFE3FA;
+        transition: background 0.15s ease;
+      }
+
+      .cta-secondary:hover {
+        background: #E4F0FF;
+      }
+
+      .support-box {
+        margin-top: 18px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #F7FAFF;
+        border: 1px solid var(--border);
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .support-box strong {
+        color: var(--ink);
+      }
+
+      .support-box a {
+        color: var(--aqua-deep);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .support-box a:hover {
+        text-decoration: underline;
+      }
+
+      .footer {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+        font-size: 13px;
+      }
+
+      .footer a {
+        color: var(--muted);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .footer a:hover {
+        color: var(--aqua-deep);
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img
+        class="banner"
+        src="./feature-graphic.png"
+        alt="Gravity Water Rings — Classic Endless, 60s Challenge, Real 3D Water Physics"
+      />
+      <div class="body">
+        <div class="brand">
+          <img src="./icon.png" alt="Gravity Water Rings App Icon" />
+          <div>
+            <p class="brand-meta">VN Tech Lab</p>
+            <h1>Gravity Water Rings</h1>
+          </div>
+        </div>
+
+        <p class="desc">
+          Relive the nostalgic pocket water-ring toy in glossy 3D water physics! Press the left and right air-pump jets,
+          tilt your device 360° with real motion gravity, relax in Classic mode, or race the clock in 60s Challenge
+          to climb Global Leaderboards.
+        </p>
+
+        <ul class="chips">
+          <li>Classic (up to 30 rings)</li>
+          <li>60s Challenge</li>
+          <li>360° Tilt Physics</li>
+          <li>4 Cozy Tank Themes</li>
+          <li>ASMR Audio &amp; Haptics</li>
+          <li>Global Leaderboards</li>
+        </ul>
+
+        <div class="actions">
+          <a class="cta" href="mailto:nwanvu93@gmail.com?subject=Gravity%20Water%20Rings%20Support">
+            Contact Support (nwanvu93@gmail.com)
+          </a>
+          <a class="cta-secondary" href="./privacy_policy.html#account-deletion">
+            Privacy &amp; Data Deletion Guide
+          </a>
+        </div>
+
+        <div class="support-box">
+          <strong>Account &amp; Data Deletion:</strong> Play anytime as a Guest or optionally link a Unity Player Account
+          for cross-device Cloud Save sync. You can permanently delete your account and cloud data inside the game via
+          <em>Player Profile &rarr; Delete Account &amp; Data</em>, or by emailing
+          <a href="mailto:nwanvu93@gmail.com">nwanvu93@gmail.com</a>.
+        </div>
+
+        <div class="footer">
+          <a href="./privacy_policy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
